@@ -52,6 +52,16 @@ function checkExcuse(line: string): void {
   if (!line.endsWith(".")) {
     fail("line must end as one complete sentence");
   }
+  // The judge scores one sentence, not a run of fragments: exactly one
+  // terminal mark, at the end, and no sentence break hiding mid-line.
+  // The em dash is a pause inside the sentence, not a second sentence.
+  const terminals = line.match(/[.!?]/g) ?? [];
+  if (terminals.length !== 1) {
+    fail(`line has ${terminals.length} sentence-ending marks, expected exactly 1`);
+  }
+  if (line.includes(". ")) {
+    fail("line contains a sentence break mid-line");
+  }
 }
 
 async function main(): Promise<void> {
